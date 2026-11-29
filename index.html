@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scientific Writing Portfolio | Microplastics & Gut Toxicology</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263349;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { font-size: 2rem; color: var(--accent); margin-bottom: 0.4rem; }
+    header p { color: var(--muted); font-size: 1rem; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: var(--card-hover); border-color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .panel h2 { font-size: 1.25rem; margin-bottom: 0.3rem; color: var(--accent-2); }
+    .panel .subtitle { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.2rem; }
+    .move-block {
+      margin-bottom: 1.2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .move-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .move-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .signal-chip {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      margin-bottom: 0.45rem;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: 0.15s;
+    }
+    .signal-chip:hover {
+      border-color: var(--accent-2);
+      background: rgba(52, 211, 153, 0.1);
+    }
+    .signal-chip span { color: var(--accent-2); font-weight: 700; margin-right: 0.4rem; }
+    textarea {
+      width: 100%;
+      height: 220px;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+      margin-bottom: 0.8rem;
+    }
+    .actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .btn-copy { background: var(--accent-2); color: #0f172a; }
+    .btn-clear { background: #334155; color: var(--text); }
+    .tips-box {
+      margin-top: 1.2rem;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem 1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .tips-box strong { color: var(--text); }
+    .papers-footer {
+      margin-top: 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .papers-footer h3 { color: var(--text); font-size: 0.95rem; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">NF140 • Scientific Writing Portfolio</div>
+      <h1>Microplastics & Intestinal Toxicology Writing Kit</h1>
+      <p>Reverse-engineered Moves, Verbal Signals & Templates from Jin et al. (2024), Brynzak-Schreiber et al. (2024), and Jia et al. (2023)</p>
+    </header>
+
+    <div class="tabs" id="tabs"></div>
+
+    <div class="grid">
+      <div class="panel" id="moves-panel"></div>
+
+      <div class="panel">
+        <h2>Live Draft Builder</h2>
+        <p class="subtitle">Click any verbal signal on the left to assemble your paragraph, edit brackets, and copy.</p>
+        <textarea id="draft-box" placeholder="Click a phrase on the left to start building your section..."></textarea>
+        <div class="actions">
+          <button class="btn btn-copy" onclick="copyDraft()">Copy Text</button>
+          <button class="btn btn-clear" onclick="clearDraft()">Clear</button>
+        </div>
+        <div class="tips-box" id="style-tip"></div>
+      </div>
+    </div>
+
+    <div class="papers-footer">
+      <h3>Benchmark Corpus Analyzed (Reverse Engineering):</h3>
+      <p><strong>1. Jin et al. (2024):</strong> Takeaway containers (PS, PP, PET, PLA) → Caco-2 cells (48 h) → Nile Red, ROS, MMP, Transcriptomics.</p>
+      <p><strong>2. Brynzak-Schreiber et al. (2024):</strong> PS particles (0.25, 1, 10 µm) → 2D/3D colorectal cancer lines → FACS, CLSM, Mitosis transfer.</p>
+      <p><strong>3. Jia et al. (2023):</strong> PP-MPs (8 vs. 70 µm) → C57BL/6 mice (28 days) → Colonic barrier (ZO-1, occludin), TLR4/NF-κB, Apoptosis.</p>
+    </div>
+  </div>
+
+  <script>
+    const portfolioData = [
+      {
+        id: "title",
+        label: "1. Title",
+        title: "Title Architecture (Declarative & Active)",
+        subtitle: "Scanned in <2 seconds. Place new info first, use active verbs, and avoid abbreviations.",
+        tip: "<strong>Rule:</strong> Never use abbreviations (write 'polypropylene', not 'PP'). Capitalize only the first word and proper nouns.",
+        moves: [
+          {
+            name: "Declarative Formula (Active Verb)",
+            signals: [
+              "[Polymer/Agent] induce [cellular/tissue injury] in [experimental model] via [molecular pathway].",
+              "[Polymer] microplastics disrupt intestinal mucosal barrier integrity in [model] through [mechanism]."
+            ]
+          },
+          {
+            name: "Indicative / Hybrid Formula",
+            signals: [
+              "Toxicity of microplastics and chemical additives released from [source] on [target cells].",
+              "Microplastics role in [cellular process] during [biological event]."
+            ]
+          }
+        ]
+      },
+      {
+        id: "abstract",
+        label: "2. Abstract",
+        title: "Abstract Moves (Structured Summary)",
+        subtitle: "Condensed story from gap to broader implication.",
+        tip: "<strong>Rule:</strong> Keep it self-contained. Use past tense for methods/results and present tense for conclusions.",
+        moves: [
+          {
+            name: "Move 1: Research Gap",
+            signals: [
+              "However, the biosafety of [material] in [target system] has not been fully studied.",
+              "In real-life scenarios, how [process] affects human health remains unclear."
+            ]
+          },
+          {
+            name: "Move 2: Objective & Methods",
+            signals: [
+              "Thus, here, we explored the mechanism of action and effect of [treatment] in [model].",
+              "Using [in vitro / in vivo models], we comprehensively evaluated [endpoints]."
+            ]
+          },
+          {
+            name: "Move 3: Key Results & Implication",
+            signals: [
+              "Our findings revealed a significant size- and concentration-dependent [effect/uptake].",
+              "In summary, this study demonstrates that [mechanism], providing new insights into risk assessment."
+            ]
+          }
+        ]
+      },
+      {
+        id: "intro",
+        label: "3. Introduction",
+        title: "Introduction (CARS Model: General → Specific)",
+        subtitle: "Establish territory, carve a niche, and occupy it.",
+        tip: "<strong>Rule:</strong> End the Introduction with a clear statement of purpose without giving away the results.",
+        moves: [
+          {
+            name: "Move 1: Establishing Territory",
+            signals: [
+              "The gastrointestinal tract is daily exposed to substantial quantities of [microplastics/leachates].",
+              "It has been established that the bioactivity of [particles] is profoundly size-dependent."
+            ]
+          },
+          {
+            name: "Move 2: Establishing a Niche (The Gap)",
+            signals: [
+              "While [agent] is known to trigger [effect], the mechanisms by which cells manage [process] remain largely unexplored.",
+              "However, few studies have measured the comparative effects of [condition A] and [condition B] on [organ]."
+            ]
+          },
+          {
+            name: "Move 3: Occupying the Niche (Aim)",
+            signals: [
+              "To this end, this study aimed to clarify the toxicity and underlying mechanism of [exposure] in [model].",
+              "The objective of this study was to: (1) investigate [X], (2) elucidate [Y], and (3) explore [Z]."
+            ]
+          }
+        ]
+      },
+      {
+        id: "methods",
+        label: "4. Methods",
+        title: "Methods Pipeline (Chronological Workflow)",
+        subtitle: "5 standard moves in cellular & animal toxicology.",
+        tip: "<strong>Rule:</strong> Always write in past passive/active voice ('Cells were exposed...', 'We analyzed...').",
+        moves: [
+          {
+            name: "Move 1 & 2: Material Prep & Model Setup",
+            signals: [
+              "Suspensions of [polymer] microparticles ([size] µm) were characterized using dynamic light scattering (ZetaSizer).",
+              "Human [cell line] cells were cultured and exposed to [concentrations] for [time] h."
+            ]
+          },
+          {
+            name: "Move 3 & 4: Toxicity & Molecular Assays",
+            signals: [
+              "Cell viability, membrane integrity (LDH), and intracellular ROS levels were quantified.",
+              "Tight junction proteins (ZO-1, occludin) and inflammatory cytokines were determined via Western blot and ELISA."
+            ]
+          },
+          {
+            name: "Move 5: Statistical Analysis",
+            signals: [
+              "Data were analyzed using one-way ANOVA followed by Tukey's post-hoc test, with p < 0.05 considered statistically significant."
+            ]
+          }
+        ]
+      },
+      {
+        id: "results",
+        label: "5. Results",
+        title: "Results Language (Magnitude & Hedging)",
+        subtitle: "Precision modifiers extracted from Week IV exercises.",
+        tip: "<strong>Rule:</strong> State what the data show in past tense without interpreting mechanisms yet.",
+        moves: [
+          {
+            name: "Increasing / Emphasizing Magnitude",
+            signals: [
+              "Exposure to [treatment] significantly increased [marker] by [3.7–5.1]-fold compared to the control group.",
+              "Pro-inflammatory cytokines were markedly up-regulated, reaching levels at least [X] times higher than baseline."
+            ]
+          },
+          {
+            name: "Reducing Magnitude & Similarity",
+            signals: [
+              "Treatment with [8 µm MPs] significantly decreased cell viability and down-regulated [gene/protein] expression.",
+              "In contrast, [70 µm MPs] showed no significant difference compared with the untreated group."
+            ]
+          },
+          {
+            name: "Cautious Language (Hedging)",
+            signals: [
+              "These morphological changes appeared to correlate with lysosomal membrane destabilization.",
+              "Smaller particles tended to accumulate more rapidly in the perinuclear region."
+            ]
+          }
+        ]
+      },
+      {
+        id: "discussion",
+        label: "6. Discussion",
+        title: "Discussion Moves (Beginning → Middle → End)",
+        subtitle: "Interpret findings, compare with literature, and close each paragraph with a mini-conclusion.",
+        tip: "<strong>Rule:</strong> Past tense for your findings ('We found'); present tense for established facts ('This indicates').",
+        moves: [
+          {
+            name: "Beginning: Purpose & Main Finding",
+            signals: [
+              "This study evaluated the toxicity and possible mechanism of [exposure] in [model].",
+              "According to our [technique] results, we speculate that [mechanism] drives the observed injury."
+            ]
+          },
+          {
+            name: "Middle: Novelty, Agreement & Discrepancy",
+            signals: [
+              "To the best of our knowledge, we were the first to show [novel finding].",
+              "Our results are consistent with previous studies showing that [supporting evidence].",
+              "However, our observations contradict [previous hypothesis], because [biological explanation].",
+              "Therefore, we conclude that [agent] induces [outcome] by mediating [pathway]."
+            ]
+          },
+          {
+            name: "End: Limitations & Future Work",
+            signals: [
+              "One of the major limitations of this study is the use of [2D models / spherical particles].",
+              "Moreover, long-term experiments using 3D organoids are needed to clarify chronic effects."
+            ]
+          }
+        ]
+      },
+      {
+        id: "conclusion",
+        label: "7. Conclusion & Ack.",
+        title: "Conclusion (Specific → General) & Acknowledgements",
+        subtitle: "Positively charged, concise, predictable, and coherent.",
+        tip: "<strong>Rule:</strong> Never complain about limitations in the Conclusion; reframe them positively as future work.",
+        moves: [
+          {
+            name: "Move 1 & 2: Key Findings & Positive Contribution",
+            signals: [
+              "In summary, we found that [exposure] induced [main outcome] in [model], with [condition] exerting a stronger effect.",
+              "These findings suggest that [toxicity] is driven by [pathway], providing essential reference data for biological risk assessment."
+            ]
+          },
+          {
+            name: "Move 3: Future Work (Positive Framing)",
+            signals: [
+              "Future research aimed at assessing real-world risk may be enhanced by evaluating chronic low-dose exposure and irregular particles."
+            ]
+          },
+          {
+            name: "Acknowledgements Formula",
+            signals: [
+              "This work was supported by [Funding Agency] (Grant No. [XXXX]). The authors thank [Core Facility] for technical assistance with [technique]."
+            ]
+          }
+        ]
+      }
+    ];
+
+    const tabsContainer = document.getElementById("tabs");
+    const movesPanel = document.getElementById("moves-panel");
+    const draftBox = document.getElementById("draft-box");
+    const styleTip = document.getElementById("style-tip");
+
+    function renderTabs(activeId) {
+      tabsContainer.innerHTML = "";
+      portfolioData.forEach(sec => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn" + (sec.id === activeId ? " active" : "");
+        btn.textContent = sec.label;
+        btn.onclick = () => selectSection(sec.id);
+        tabsContainer.appendChild(btn);
+      });
+    }
+
+    function selectSection(id) {
+      const sec = portfolioData.find(s => s.id === id);
+      renderTabs(id);
+      styleTip.innerHTML = sec.tip;
+      let html = `<h2>${sec.title}</h2><p class="subtitle">${sec.subtitle}</p>`;
+      sec.moves.forEach(m => {
+        html += `<div class="move-block"><div class="move-title">${m.name}</div>`;
+        m.signals.forEach(sig => {
+          const escaped = sig.replace(/'/g, "\\'");
+          html += `<button class="signal-chip" onclick="appendSignal('${escaped}')"><span>+</span>${sig}</button>`;
+        });
+        html += `</div>`;
+      });
+      movesPanel.innerHTML = html;
+    }
+
+    function appendSignal(text) {
+      draftBox.value += (draftBox.value ? "\n\n" : "") + text;
+    }
+
+    function copyDraft() {
+      navigator.clipboard.writeText(draftBox.value);
+      alert("Text copied to clipboard!");
+    }
+
+    function clearDraft() {
+      draftBox.value = "";
+    }
+
+    selectSection("title");
+  </script>
+</body>
+</html>
